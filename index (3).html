@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>گەنجینەیا کوردی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+.bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 18px;
+  line-height: 1.6;
+  background: linear-gradient(90deg, #f6c445, #fff0b3, #d49b1a, #f6c445);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(246, 196, 69, 0.35));
+}
+.lang-wrap { position: relative; display: inline-block; margin-bottom: 14px; }
+.lang-btn { background: rgba(246,196,69,0.14); color: #f9d67a; border: 1px solid rgba(246,196,69,0.45); padding: 6px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+.lang-menu { display: none; position: absolute; top: 118%; right: 50%; transform: translateX(50%); background: #14211c; border: 1px solid rgba(246,196,69,0.45); border-radius: 14px; overflow: hidden; min-width: 165px; z-index: 1000; }
+.lang-menu.show { display: block; }
+.lang-menu button { display: block; width: 100%; background: transparent; color: #f3f7f5; border: none; padding: 10px 14px; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+.lang-menu button:hover { background: rgba(246,196,69,0.22); color: #f9d67a; }
+    
+    .btn-admin-add {
+      background: #f6c445;
+      color: #141712;
+      display: none;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #0e1613 0%, #192822 100%);
+      color: #f3f7f5;
+      min-height: 100vh;
+      padding: 18px;
+      line-height: 1.75;
+    }
+
+    .welcome-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #1f332b 0%, #0b110f 75%);
+    }
+
+    .welcome-gate.hidden {
+      display: none !important;
+    }
+
+    .welcome-card {
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      padding: 32px 24px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(246, 196, 69, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f9d67a;
+      background: rgba(246, 196, 69, 0.14);
+      border: 1px solid rgba(246, 196, 69, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .welcome-card h2 {
+      font-size: 1.45rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .welcome-card p {
+      color: #d2dcd6;
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .btn-welcome {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #f6c445 0%, #eab308 100%);
+      color: #121713;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(234, 179, 8, 0.3);
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+
+    .btn-welcome:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-welcome:active {
+      transform: scale(0.98);
+    }
+
+    .app-main-wrap.locked {
+      display: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+    }
+
+    .creator-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f9d67a;
+      background: rgba(246, 196, 69, 0.15);
+      border: 1px solid rgba(246, 196, 69, 0.4);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 1.72rem;
+      color: #f6c445;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: #d2dcd6;
+      font-size: 0.96rem;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .nav-links a,
+    .btn-reopen-welcome {
+      color: #6ee7b7;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: rgba(110, 231, 183, 0.08);
+      border: 1px solid rgba(110, 231, 183, 0.25);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .panel-ask .panel-badge {
+      background: rgba(246, 196, 69, 0.18);
+      color: #f9d67a;
+      border: 1px solid rgba(246, 196, 69, 0.4);
+    }
+
+    .panel-info .panel-badge {
+      background: rgba(74, 222, 128, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .panel h2 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .question-box {
+      background: rgba(0, 0, 0, 0.24);
+      border-right: 4px solid #f6c445;
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 1.03rem;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    button.action-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button.action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-yes {
+      background: #eab308;
+      color: #141712;
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f3f7f5;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-submit {
+      background: #38bdf8;
+      color: #081822;
+    }
+
+    .btn-approve {
+      background: #22c55e;
+      color: #09180e;
+    }
+
+    .btn-reject {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.38);
+    }
+
+    .form-box {
+      display: none;
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .form-box.show {
+      display: block;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .two-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.88rem;
+      color: #dce6e0;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: rgba(9, 14, 12, 0.82);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #86efac;
+      min-height: 22px;
+    }
+
+    .group-queue {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .group-queue h3 {
+      font-size: 1.05rem;
+      color: #f9d67a;
+      margin-bottom: 10px;
+    }
+
+    .pending-item {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(246, 196, 69, 0.28);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .pending-meta {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .history-card,
+    .approved-card {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .approved-card {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(74, 222, 128, 0.42);
+    }
+
+    .sender-banner {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .history-card h3,
+    .approved-card h3 {
+      color: #f6c445;
+      font-size: 1.06rem;
+      margin-bottom: 6px;
+    }
+
+    .approved-card h3 {
+      color: #86efac;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      padding: 14px;
+      color: #b7c4bd;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="bismillah">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ</div>
+      <div class="welcome-badge">دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی</div>
+      <h2 id="welcomeTitle">بخێرهاتن بۆ بەرنامەیێ گەنجینەیا کوردی</h2>
+      <p>
+        ئەڤ بەرنامە ب دەستێ نوژدار دژوار دۆسکی هاتییە چێکرن. دەستێ خۆ ل دوگمەیا ل خوارێ بدە دا بچییە ناڤ پەڕێن بەرنامەی.
+      </p>
+      <button type="button" class="btn-welcome" id="btnWelcomeEnter">
+       توو بخێر هاتی بوو بەرنامەیێ گەنجینەیا کوردی
+      </button>
+    </div>
+  </div>
+
+  <div class="app-main-wrap locked" id="appMainWrap">
+    <div class="container">
+      <header>
+      <div class="lang-wrap">
+  <div class="lang-menu" id="langMenu">
+    
+  </div>
+        </div>
+        <div class="bismillah">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ</div>
+        <h1>گەنجینەیا کوردی</h1>
+        <p>تە دڤێت چ بابەت بخوینی وی بابەتی کلیک لسەر بکە</p>
+        <div class="nav-links">
+          <a href="newspaper.html">چوون بۆ پەڕەیێ ڕۆژنامەیی</a>
+          <a href="kurd-origins.html" class="nav-btn">دەستپێکا کوردان</a>
+          <a href="kurd-islam.html" class="nav-btn">کورد و ئیسلام</a>
+          <a href="koch.kord.html" class="nav-btn">کۆچێن ب سەرێ کوردان هاتین</a>
+          <a href="peymanen-kurdan.html" class="nav-btn">پەیمانێن ب دژی کوردان</a>
+           <a href="shoreshen-kurdi.html" class="nav-btn">شورەشێن کوردی</a>
+          <a href="poets.html" class="YOUR_BUTTON_CLASS">شاعێرێن ئەدەبیاتا کوردی</a>
+          <button type="button" class="btn-reopen-welcome" id="btnReopenWelcome">پەیاما بخێرهاتنێ نیشان بدە</button>
+        </div>
+      </header>
+
+      <main class="split-grid">
+        <section class="panel panel-ask" aria-label="بەشێ پرسیار و فرێکرنێ">
+          <span class="panel-badge">بەشێ ئێکێ</span>
+          <h2>پرسیار و فرێکرنا پێزانینێ</h2>
+
+          <div class="question-box">
+            ئەرێ تە دڤێت توو پێزانینەکێ دەربارەی مێژوویا کوردی بنڤێسی؟یان تە تێبینیەک هەیە؟
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="action-btn btn-yes" id="btnYes">بەلێ، دێ نڤیسم</button>
+            <button type="button" class="action-btn btn-no" id="btnNo">نەخێر، دێ خوینم</button>
+          </div>
+
+          <form class="form-box" id="formBox">
+            <div class="two-cols">
+              <div>
+                <label for="fullName">ناڤێ تە:</label>
+                <input type="text" id="fullName" name="name" placeholder="ناڤێ تە یێ تەمام" required />
+              </div>
+              <div>
+                <label for="email">ئیمێلێ تە:</label>
+                <input type="email" id="email" name="email" placeholder="example@email.com" required />
+              </div>
+            </div>
+
+            <div class="two-cols">
+              <div>
+                <label for="age">ژیێ تە:</label>
+                <input type="number" id="age" name="age" min="5" max="120" placeholder="بۆ نموونە: 17" required />
+              </div>
+              <div>
+                <label for="country">دەولەت:</label>
+                <input type="text" id="country" name="country" placeholder="بۆ نموونە: عێراق" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="city">باژێر:</label>
+              <input type="text" id="city" name="city" placeholder="بۆ نموونە: دهۆک" required />
+            </div>
+
+            <div>
+              <label for="title">سەردێڕێ پێزانینا مێژوویا کوردی:</label>
+              <input type="text" id="title" name="title" placeholder="بۆ نموونە: میرنشینا بادینان یان کەلەپورێ کوردی" />
+            </div>
+
+            <div>
+              <label for="infoText">پێزانینا خۆ دەربارەی مێژوویا کوردی بنڤیسە:</label>
+              <textarea id="infoText" name="message" placeholder="ل ڤێرێ پێزانینا خۆ یان تێبینیا خۆ بنڤیسە..." required></textarea>
+            </div>
+
+            <button type="submit" class="action-btn btn-submit" id="btnSubmit">فرێ بکە بۆ من</button>
+          </form>
+
+          <button type="button" class="action-btn btn-admin-add" id="btnAdminAdd">زێدەکرنا ڕاستەوخۆ (تایبەت ب من)</button>
+          <p class="status-msg" id="statusMsg"></p>
+
+          <div class="group-queue">
+            <h3>پێزانینێن فرێکری بو من (چاڤەڕێی پەسەندکرنێ د گروپی دا)</h3>
+            <div id="pendingList"></div>
+          </div>
+        </section>
+        
+          <div id="approvedList"></div>
+        </section>
+      </main>
+    
+        گەنجینەیا کوردی — دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    function openPages() {
+      const gate = document.getElementById("welcomeGate");
+      const main = document.getElementById("appMainWrap");
+      if (gate) {
+        gate.classList.add("hidden");
+        gate.style.display = "none";
+        gate.remove();
+      }
+      if (main) {
+        main.classList.remove("locked");
+        main.style.display = "block";
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function showWelcomeGate() {
+      let gate = document.getElementById("welcomeGate");
+      const main = document.getElementById("appMainWrap");
+      if (main) {
+        main.classList.add("locked");
+        main.style.display = "none";
+      }
+      if (!gate) {
+        gate = document.createElement("div");
+        gate.className = "welcome-gate";
+        gate.id = "welcomeGate";
+        gate.setAttribute("role", "dialog");
+        gate.setAttribute("aria-modal", "true");
+        gate.innerHTML = `
+          <div class="welcome-card">
+            <div class="welcome-badge">دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی — ژیانا کوردی</div>
+            <h2>بخێرهاتن بۆ بەرنامەیێ مێژوویا کوردی</h2>
+            <p>ئەڤ بەرنامە ب دەستێ نوژدار دژوار دۆسکی هاتییە چێکرن. دەستێ خۆ ل دوگمەیا ل خوارێ بدە دا بچییە ناڤ پەڕێن بەرنامەی.</p>
+            <button type="button" class="btn-welcome" id="btnWelcomeEnter">
+              توو بخێر هاتی بوو بەرنامەیێ مێژویا کوردی
+            </button>
+          </div>
+        `;
+        document.body.prepend(gate);
+      } else {
+        gate.style.display = "flex";
+        gate.classList.remove("hidden");
+      }
+      bindWelcomeButton();
+    }
+
+    function toggleForm(show) {
+      const formBox = document.getElementById("formBox");
+      const statusMsg = document.getElementById("statusMsg");
+      const fullNameEl = document.getElementById("fullName");
+      if (!formBox || !statusMsg) return;
+      if (show) {
+        formBox.style.display = "block";
+        formBox.classList.add("show");
+        statusMsg.textContent = "فەرموو، زانیاریێن خۆ یان تێبینیا خۆ تژی بکە.";
+        if (fullNameEl) fullNameEl.focus();
+      } else {
+        formBox.style.display = "none";
+        formBox.classList.remove("show");
+        statusMsg.textContent = "باشە، تو دشێی د بەشێ دووێ دا پێزانینێن مێژوویا کوردی بخوینی.";
+      }
+    }
+
+    function bindWelcomeButton() {
+      const btn = document.getElementById("btnWelcomeEnter");
+      if (btn) {
+        btn.onclick = openPages;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      bindWelcomeButton();
+      const reopenBtn = document.getElementById("btnReopenWelcome");
+      const btnYes = document.getElementById("btnYes");
+      const btnNo = document.getElementById("btnNo");
+      if (reopenBtn) reopenBtn.onclick = showWelcomeGate;
+      if (btnYes) btnYes.onclick = function () { toggleForm(true); };
+      if (btnNo) btnNo.onclick = function () { toggleForm(false); };
+    });
+
+    bindWelcomeButton();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const PENDING_KEY = "kurdish_life_pending_v1";
+    const APPROVED_KEY = "kurdish_life_approved_v1";
+    const FORMSPREE_URL = "https://formspree.io/f/mbgygnjk";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCNG2S_TO2PskfgzzfIr94N9KmTnaacp4A",
+      authDomain: "kurdish-life-86597.firebaseapp.com",
+      projectId: "kurdish-life-86597",
+      storageBucket: "kurdish-life-86597.firebasestorage.app",
+      messagingSenderId: "506980514257",
+      appId: "1:506980514257:web:4d78fd730857a4e69648f0",
+      measurementId: "G-0YTSSQ6019"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const approvedCol = collection(db, "approved_history");
+
+    const formBox = document.getElementById("formBox");
+    const statusMsg = document.getElementById("statusMsg");
+    const pendingList = document.getElementById("pendingList");
+    const approvedList = document.getElementById("approvedList");
+
+    const fullNameEl = document.getElementById("fullName");
+    const emailEl = document.getElementById("email");
+    const ageEl = document.getElementById("age");
+    const countryEl = document.getElementById("country");
+    const cityEl = document.getElementById("city");
+    const titleEl = document.getElementById("title");
+    const infoTextEl = document.getElementById("infoText");
+
+    let globalApprovedItems = [];
+
+    function loadItems(key) {
+      try {
+        return JSON.parse(localStorage.getItem(key) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveItems(key, items) {
+      try {
+        localStorage.setItem(key, JSON.stringify(items));
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function saveGlobalApprovedItem(item) {
+      await addDoc(approvedCol, {
+        name: item.name,
+        email: item.email || "",
+        age: item.age,
+        country: item.country,
+        city: item.city,
+        title: item.title || "",
+        text: item.text,
+        createdAt: serverTimestamp()
+      });
+    }
+
+    function listenGlobalApproved() {
+      globalApprovedItems = loadItems(APPROVED_KEY);
+      renderAll();
+
+      const q = query(approvedCol, orderBy("createdAt", "desc"));
+      onSnapshot(
+        q,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({
+              id: docSnap.id,
+              ...docSnap.data()
+            });
+          });
+          globalApprovedItems = items;
+          saveItems(APPROVED_KEY, items);
+          renderAll();
+        },
+        (err) => {
+          console.error("Firestore listen error:", err);
+          globalApprovedItems = loadItems(APPROVED_KEY);
+          renderAll();
+        }
+      );
+    }
+
+    function renderAll() {
+      const pending = loadItems(PENDING_KEY);
+      const approved = globalApprovedItems;
+
+      if (!pending.length) {
+        pendingList.innerHTML = "<p style='color:#cbd5e1;font-size:0.9rem;'>نھا هیچ پێزانینەکا نەپەسەندکری د گروپی دا نینە.</p>";
+      } else {
+        pendingList.innerHTML = pending
+          .map(
+                      (item) => `
+          <div class="pending-item">
+            <div class="pending-meta">
+              <strong>ناڤ:</strong> ${escapeHtml(item.name)} |
+              <strong>ژی:</strong> ${escapeHtml(item.age)} |
+              <strong>دەولەت:</strong> ${escapeHtml(item.country)} |
+              <strong>باژێر:</strong> ${escapeHtml(item.city)}
+            </div>
+            <h4 style="color:#f6c445;margin-bottom:4px;">${escapeHtml(item.title || "پێزانینا مێژوویا کوردی")}</h4>
+            <p style="margin-bottom:10px;">${escapeHtml(item.text)}</p>
+            <div class="btn-row" style="margin-bottom:0;">
+              <button type="button" class="action-btn btn-approve" onclick="approveItem('${item.id}')">بومن فرێبکە</button>
+              <button type="button" class="action-btn btn-reject" onclick="rejectItem('${item.id}')">ڕەد بکە</button>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      if (!approved.length) {
+        approvedList.innerHTML = "";
+      } else {
+        approvedList.innerHTML = approved
+          .map(
+            (item) => `
+          <div class="approved-card">
+            <div class="sender-banner">
+              <span><strong>ناڤ:</strong> ${escapeHtml(item.name)}</span>
+              <span><strong>ژی:</strong> ${escapeHtml(item.age)}</span>
+              <span><strong>دەولەت:</strong> ${escapeHtml(item.country)}</span>
+              <span><strong>باژێر:</strong> ${escapeHtml(item.city)}</span>
+            </div>
+            <h3>${escapeHtml(item.title || "پێزانینا پەسەندکری دەربارەی مێژوویا کوردی")}</h3>
+            <p>${escapeHtml(item.text)}</p>
+          </div>
+        `
+          )
+          .join("");
+      }
+    }
+
+    async function approveItem(id) {
+      const pending = loadItems(PENDING_KEY);
+      const target = pending.find((x) => x.id === id);
+      if (!target) return;
+
+      const remaining = pending.filter((x) => x.id !== id);
+      saveItems(PENDING_KEY, remaining);
+      renderAll();
+
+      try {
+        await saveGlobalApprovedItem(target);
+        statusMsg.textContent = "پێزانین بو من هاتە فرێکرن  Firestoreـێ هاتە پاشەکەفتکرن.";
+      } catch (err) {
+        statusMsg.textContent = "پێزانین ل ناڤ مۆبایلێ پەسەند بوو، لێ خەلەتی د Firestoreـێ دا چێبوو: " + err.message;
+      }
+    }
+
+    function rejectItem(id) {
+      const pending = loadItems(PENDING_KEY).filter((x) => x.id !== id);
+      saveItems(PENDING_KEY, pending);
+      renderAll();
+      statusMsg.textContent = "پێزانین هاتە ڕەدکرن.";
+    }
+
+    async function handleSubmit(event) {
+      event.preventDefault();
+
+      const name = fullNameEl.value.trim();
+      const email = emailEl.value.trim();
+      const age = ageEl.value.trim();
+      const country = countryEl.value.trim();
+      const city = cityEl.value.trim();
+      const title = titleEl.value.trim();
+      const text = infoTextEl.value.trim();
+
+      if (!name || !email || !age || !country || !city || !text) {
+        statusMsg.textContent = "هیڤییە ناڤ، ئیمێل، ژی، دەولەت، باژێر و پێزانینێ هەمیان بنڤیسە.";
+        return;
+      }
+
+      const pending = loadItems(PENDING_KEY);
+      pending.unshift({
+        id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+        name,
+        email,
+        age,
+        country,
+        city,
+        title,
+        text
+      });
+
+      saveItems(PENDING_KEY, pending);
+      titleEl.value = "";
+      infoTextEl.value = "";
+      renderAll();
+
+      statusMsg.textContent = "پێزانین د لیستا پەسەندکرنێ دا پاشەکەفت بوو؛ خەریکە بۆ Formspree دەنێریت...";
+
+      if (FORMSPREE_URL) {
+        try {
+          const response = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              age,
+              location: `${country}، ${city}`,
+              title: title || "پێزانینا مێژوویا کوردی",
+              message: text
+            })
+          });
+
+          if (response.ok) {
+            statusMsg.textContent = "پێزانین ب سەرکەفتوویی پاشەکەفت بوو و بۆ Formspree ژی هاتە فرێکرن.";
+          } else {
+            const errData = await response.json().catch(() => ({}));
+            statusMsg.textContent = "پێزانین پاشەکەفت بوو، لێ Formspree بەرسڤ نەدا: " + (errData.error || `کۆدی ${response.status}`);
+          }
+        } catch (_) {
+          statusMsg.textContent = "پێزانین د لیستا پەسەندکرنێ دا پاشەکەفت بوو، لێ پەیوەندییا ئینتەرنێتێ بۆ فرێکرنا Formspree نەبوو.";
+        }
+      }
+    }
+
+    async function addByButton() {
+      const name = fullNameEl.value.trim();
+      const email = emailEl.value.trim();
+      const age = ageEl.value.trim();
+      const country = countryEl.value.trim();
+      const city = cityEl.value.trim();
+      const title = titleEl.value.trim();
+      const text = infoTextEl.value.trim();
+
+      if (!name || !age || !country || !city || !text) {
+        statusMsg.textContent = "هیڤییە ناڤ، ژی، دەولەت، باژێر و پێزانینێ بنڤیسە.";
+        return;
+      }
+
+      const newItem = {
+        name,
+        email,
+        age,
+        country,
+        city,
+        title,
+        text
+      };
+
+      statusMsg.textContent = "خەریکە د Firestoreـێ دا بۆ هەمی مۆبایلا پاشەکەفت دکەت...";
+
+      try {
+        await saveGlobalApprovedItem(newItem);
+        titleEl.value = "";
+        infoTextEl.value = "";
+        statusMsg.textContent = "پێزانین ب سەرکەفتوویی د Firestoreـێ دا هاتە زێدەکرن و ل دەڤ هەمی خەلکی دیار بوو.";
+      } catch (err) {
+        statusMsg.textContent = "خەلەتی د پاشەکەفتکرنا ئۆنلاین دا چێبوو: " + err.message;
+      }
+    }
+
+    window.approveItem = approveItem;
+    window.rejectItem = rejectItem;
+
+    if (formBox) {
+      formBox.addEventListener("submit", handleSubmit);
+    }
+
+    const adminBtn = document.getElementById("btnAdminAdd");
+    if (adminBtn) {
+      adminBtn.addEventListener("click", addByButton);
+      if (localStorage.getItem("kurdish_life_admin_mode") === "yes") {
+        adminBtn.style.display = "inline-block";
+      }
+    }
+
+    (function setupSecretAdminUnlock() {
+      const creatorTag = document.querySelector(".creator-tag");
+      if (!creatorTag || !adminBtn) return;
+
+      let tapCount = 0;
+      let lastTapTime = 0;
+
+      creatorTag.style.cursor = "pointer";
+      creatorTag.addEventListener("click", function () {
+        const now = Date.now();
+        if (now - lastTapTime > 2500) {
+          tapCount = 0;
+        }
+        lastTapTime = now;
+        tapCount += 1;
+
+        if (tapCount >= 5) {
+          tapCount = 0;
+          localStorage.setItem("kurdish_life_admin_mode", "yes");
+          adminBtn.style.display = "inline-block";
+        }
+      });
+    })();
+
+    listenGlobalApproved();
+  </script>
+  <script>
+  function toggleLangMenu() {
+    const m = document.getElementById('langMenu');
+    if (m) m.classList.toggle('show');
+  }
+  function setLanguage(lang) {
+    localStorage.setItem('siteLang', lang);
+    applyLanguage(lang);
+    const m = document.getElementById('langMenu');
+    if (m) m.classList.remove('show');
+  }
+  function applyLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = 'rtl';
+    const b = document.getElementById('langBtn');
+    if (b) b.textContent = lang === 'ar' ? 'اللغة ▾' : (lang === 'ckb' ? 'زمان (سۆرانی) ▾' : 'زمان ▾');
+    document.querySelectorAll('[data-ku][data-ckb][data-ar]').forEach(el => {
+      el.textContent = el.getAttribute(lang === 'ar' ? 'data-ar' : (lang === 'ckb' ? 'data-ckb' : 'data-ku'));
+    });
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    applyLanguage(localStorage.getItem('siteLang') || 'ku');
+  });
+  window.addEventListener('click', (e) => {
+    if (!e.target.closest('.lang-wrap')) {
+      const m = document.getElementById('langMenu');
+      if (m) m.classList.remove('show');
+    }
+  });
+</script>
+</body>
+</html>
